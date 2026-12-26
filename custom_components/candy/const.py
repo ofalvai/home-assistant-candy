@@ -1,7 +1,7 @@
 """Constants for the Candy integration."""
 
 DOMAIN = "candy"
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "binary_sensor"]
 
 DATA_KEY_COORDINATOR = "coordinator"
 
@@ -27,3 +27,12 @@ DEVICE_NAME_DISHWASHER = "Dishwasher"
 
 SUGGESTED_AREA_BATHROOM = "Bathroom"
 SUGGESTED_AREA_KITCHEN = "Kitchen"
+
+UNIQUE_ID_TUMBLE_PROGRAM = "{0}-tumble_program"
+UNIQUE_ID_TUMBLE_DRY_LEVEL = "{0}-tumble_dry_level"
+UNIQUE_ID_TUMBLE_DRY_LEVEL_SELECTED = "{0}-tumble_dry_level_selected"
+UNIQUE_ID_TUMBLE_NEED_CLEAN_FILTER = "{0}-tumble_need_clean_filter"
+UNIQUE_ID_TUMBLE_WATER_TANK_FULL = "{0}-tumble_water_tank_full"
+UNIQUE_ID_TUMBLE_DOOR_OPEN = "{0}-tumble_door_open"
+UNIQUE_ID_TUMBLE_REMOTE_CONTROL = "{0}-tumble_remote_control"
+UNIQUE_ID_TUMBLE_REFRESH = "{0}-tumble_refresh"
