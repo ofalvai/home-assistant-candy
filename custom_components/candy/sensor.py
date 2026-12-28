@@ -36,7 +36,10 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry, asyn
         async_add_entities([
             CandyTumbleDryerSensor(coordinator, config_id),
             CandyTumbleStatusSensor(coordinator, config_id),
-            CandyTumbleRemainingTimeSensor(coordinator, config_id)
+            CandyTumbleRemainingTimeSensor(coordinator, config_id),
+            CandyTumbleProgramSensor(coordinator, config_id),
+            CandyTumbleDryLevelSensor(coordinator, config_id),
+            CandyTumbleDryLevelSelectedSensor(coordinator, config_id),
         ])
     elif isinstance(coordinator.data, OvenStatus):
         async_add_entities([
@@ -440,3 +443,81 @@ class CandyDishwasherRemainingTimeSensor(CandyBaseSensor):
     @property
     def icon(self) -> str:
         return "mdi:progress-clock"
+
+
+class CandyTumbleProgramSensor(CandyBaseSensor):
+
+    def device_name(self) -> str:
+        return DEVICE_NAME_TUMBLE_DRYER
+
+    def suggested_area(self) -> str:
+        return SUGGESTED_AREA_BATHROOM
+
+    @property
+    def name(self) -> str:
+        return "Dryer program"
+
+    @property
+    def unique_id(self) -> str:
+        return UNIQUE_ID_TUMBLE_PROGRAM.format(self.config_id)
+
+    @property
+    def state(self) -> StateType:
+        status: TumbleDryerStatus = self.coordinator.data
+        return status.program
+
+    @property
+    def icon(self) -> str:
+        return "mdi:dialpad"
+
+
+class CandyTumbleDryLevelSensor(CandyBaseSensor):
+
+    def device_name(self) -> str:
+        return DEVICE_NAME_TUMBLE_DRYER
+
+    def suggested_area(self) -> str:
+        return SUGGESTED_AREA_BATHROOM
+
+    @property
+    def name(self) -> str:
+        return "Dryer dry level"
+
+    @property
+    def unique_id(self) -> str:
+        return UNIQUE_ID_TUMBLE_DRY_LEVEL.format(self.config_id)
+
+    @property
+    def state(self) -> StateType:
+        status: TumbleDryerStatus = self.coordinator.data
+        return status.dry_level
+
+    @property
+    def icon(self) -> str:
+        return "mdi:water-percent"
+
+
+class CandyTumbleDryLevelSelectedSensor(CandyBaseSensor):
+
+    def device_name(self) -> str:
+        return DEVICE_NAME_TUMBLE_DRYER
+
+    def suggested_area(self) -> str:
+        return SUGGESTED_AREA_BATHROOM
+
+    @property
+    def name(self) -> str:
+        return "Dryer selected dry level"
+
+    @property
+    def unique_id(self) -> str:
+        return UNIQUE_ID_TUMBLE_DRY_LEVEL_SELECTED.format(self.config_id)
+
+    @property
+    def state(self) -> StateType:
+        status: TumbleDryerStatus = self.coordinator.data
+        return status.dry_level_selected
+
+    @property
+    def icon(self) -> str:
+        return "mdi:thermometer-check"
